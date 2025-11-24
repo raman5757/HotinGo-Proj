@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>HotinGO</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="static/icon.png">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="main">
+        <nav>
+            <div class="side-navigation">
+                <div class="title">
+                    <a href="/profile">
+                        <h1>HotinGO.</h1>
+                    </a>
+
+                </div>
+
+                <div class="nav-links">
+                    <div class="link">
+                        <a href="/profile">
+                            <i class="ri-profile-line"></i>
+                            <p>Profile</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/home">
+                            <i class="ri-home-5-line"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/add-rooms">
+                            <i class="ri-hotel-bed-line"></i>
+                            <p>Rooms</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/reservation" id="active">
+                            <i class="ri-database-line"></i>
+                            <p>Reservations</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/feedback">
+                            <i class="ri-user-6-line"></i>
+                            <p>Feedback</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/about">
+                            <i class="ri-information-line"></i>
+                            <p>About</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/gallery">
+                            <i class="ri-gallery-line"></i>
+                            <p>Gallery</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="link">
+                    <a href="/">
+                        <i class="ri-logout-box-line"></i>
+                        <p>Logout.</p>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content-section">
+            <div class="heading">
+                <div class="h">
+                    <h1>Rooms</h1>
+                </div>
+                <div class="p">
+                    <p>Administrator</p>
+                </div>
+            </div>
+            <br>
+
+            <hr class="hr">
+            <div class="Update-reservation">
+                <h1 style="margin-right: 25rem;">Update Reservation</h1>
+            </div>
+            <div class="card-body">
+                <br><br>
+                <form action="/update-reservation/{{ reservation._id }}" method="POST" id="form">
+                    <div class="reservations-section">
+                        <div class="inner-reserv">
+                            <div class="reservation">
+                                <h2>Name</h2>
+                                <input type="text" name="name" placeholder="Enter name" value="{{ reservation.name }}">
+                            </div>
+                            <div class="reservation">
+                                <h2>Phone Number</h2>
+                                <input type="text" name="phone_number" placeholder="Enter phone number" value="{{ reservation.phone_number }}">
+                            </div>
+                            <div class="reservation">
+                                <h2>Email</h2>
+                                <input type="email" name="email" placeholder="Enter email" value="{{ reservation.email }}">
+                            </div>
+                            <div class="reservation">
+                            <h2> Select Room</h2>
+                            <select id="select" class="form-control" name="room_number">
+                                {% for room in available_rooms %}
+                                    <option value="{{ room.room_number }}">
+                                        Room Number: {{ room.room_number }} -
+                                        Type: {{ room.room_type }} -
+                                        Price: {{ room.price }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                        </div>
+                            <div class="reservation">
+                                <h2>Check-in Date</h2>
+                                <input type="datetime-local" name="check_in_date" value="{{ reservation.check_in_date | datetimeformat }}">
+                            </div>
+                            <div class="reservation">
+                                <h2>Check-out Date</h2>
+                                <input type="datetime-local" name="check_out_date" value="{{ reservation.check_out_date | datetimeformat }}">
+                            </div>
+                            <div class="reservation">
+                                <h2>Meal Preference</h2>
+                                <select class="form-control" id="meal_preference" name="meal_preference">
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                            <div class="reservation">
+                                <h2>Aadhar Card</h2>
+                                <input type="text" name="aadhar_card" placeholder="Enter Aadhar card number" value="{{ reservation.aadhar_card }}">
+                            </div>
+                            <button id="btn" type="submit">Update&nbsp;&nbsp;&nbsp;<i class="ri-arrow-right-up-line"></i></button>
+                        </div>
+                    </div>
+                </form>
+
+
+                <div class="side-reserv">
+                    <br>
+                    <br>
+                    <div id="line"></div>
+                    <h1 style="text-align: center; color: #2c79ffe4; font-size: 3rem; margin-top: -7rem;">Operations
+                    </h1>
+                    <br><br><br>
+                    <a href="/reservation">
+                        <div id="side-btn" class="reservation" style="margin: 0 50px;">
+                            <h2>Add Reservation&nbsp;&nbsp;&nbsp;
+                                <i class="ri-arrow-right-up-line"></i>
+                            </h2>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="" async defer></script>
+</body>
+
+</html>

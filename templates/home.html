@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>HotinGO</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="static/icon.png">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="main">
+        <nav>
+            <div class="side-navigation">
+                <div class="title">
+                    <a href="/profile">
+                        <h1>HotinGO.</h1>
+                    </a>
+
+                </div>
+
+                <div class="nav-links">
+                    <div class="link">
+                        <a href="/profile">
+                            <i class="ri-profile-line"></i>
+                            <p>Profile</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/home" id="active">
+                            <i class="ri-home-5-line"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/add-rooms">
+                            <i class="ri-hotel-bed-line"></i>
+                            <p>Rooms</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/reservation">
+                            <i class="ri-database-line"></i>
+                            <p>Reservations</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/feedback">
+                            <i class="ri-user-6-line"></i>
+                            <p>Feedback</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/about">
+                            <i class="ri-information-line"></i>
+                            <p>About</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/gallery">
+                            <i class="ri-gallery-line"></i>
+                            <p>Gallery</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="link">
+                    <a href="/">
+                        <i class="ri-logout-box-line"></i>
+                        <p>Logout.</p>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content-section">
+            <div class="heading">
+                <div class="h">
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="p">
+                    <p>Administrator</p>
+                </div>
+            </div>
+            <br>
+            <div class="dash-heading">
+                <div class="dash">
+                    <h2>Vacant</h2>
+                    <h1>{{ vacant_count }}</h1>
+                </div>
+                <div class="dash">
+                    <h2>Reserved</h2>
+                    <h1>{{ reserved_count }}</h1>
+                </div>
+                <div class="dash">
+                    <h2>Meals Taken(Yes)</h2>
+                    <h1>{{ yes_count }}</h1>
+                </div>
+                <div class="dash">
+                    <h2>Meals Taken(No)</h2>
+                    <h1>{{ no_count }}</h1>
+                </div>
+            </div>
+            <br>
+            <hr class="hr">
+            <br><br>
+            <div class="reservations-section">
+                <div class="graph-section">
+                    <div class="graph-status">
+                        <div class="status">
+                        </div>
+                        <div class="data">
+                            <h1>
+                                <canvas id="roomStatusChart"></canvas>
+                                Room
+                            </h1>
+                            <h2>
+                                Status
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="graph-section">
+                    <div class="graph-status">
+                        <div class="status">
+                        </div>
+                        <div class="data">
+                            <h1>
+                                <canvas id="mealPreferenceChart"></canvas>
+                                Meal
+                            </h1>
+                            <h2>
+                                Preference
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+<script>
+    // Get the data for the pie chart from Flask template variables
+    var vacantCount = {{ vacant_count }};
+    var reservedCount = {{ reserved_count }};
+    var yesCount = {{ yes_count }};
+    var noCount = {{ no_count }};
+
+    // Create a pie chart for room status
+    var ctxRoomStatus = document.getElementById('roomStatusChart').getContext('2d');
+    var roomStatusChart = new Chart(ctxRoomStatus, {
+        type: 'pie',
+        data: {
+            labels: ['Vacant', 'Reserved'],
+            datasets: [{
+                label: 'Room Status',
+                data: [vacantCount, reservedCount],
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.5)',
+                    'rgba(255, 99, 132, 0.5)'
+                ],
+                borderColor: [
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 99, 132, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            title: {
+                display: true,
+                text: 'Room Status'
+            }
+        }
+    });
+
+    // Create a pie chart for meal preference
+    var ctxMealPreference = document.getElementById('mealPreferenceChart').getContext('2d');
+    var mealPreferenceChart = new Chart(ctxMealPreference, {
+        type: 'pie',
+        data: {
+            labels: ['Yes', 'No'],
+            datasets: [{
+                label: 'Meal Preference',
+                data: [yesCount, noCount],
+                backgroundColor: [
+                    'rgba(75, 192, 192, 0.5)',
+                    'rgba(255, 206, 86, 0.5)'
+                ],
+                borderColor: [
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(255, 206, 86, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            title: {
+                display: true,
+                text: 'Meal Preference'
+            }
+        }
+    });
+</script>
+
+
+</body>
+
+</html>

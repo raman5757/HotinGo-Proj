@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>HotinGO</title>
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="static/icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Anta&display=swap');
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-decoration: none;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        width: 100%;
+        height: 100vh;
+    }
+
+    .login_page {
+        display: flex;
+        justify-content: center;
+        justify-content: space-between;
+    }
+
+    .login_about {
+        position: relative;
+        background-color: #5c98ffe4;
+        color: white;
+        height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-txt {
+        width: 25rem;
+        padding: 30px;
+    }
+
+    .login-txt h1 {
+        font-size: 50px;
+    }
+
+    .form {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .form h1 {
+        color: #5c98ff;
+        padding-bottom: 10px;
+        font-size: 35px;
+    }
+
+    .form p {
+        color: #000000bc;
+    }
+
+    form {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    #login_img {
+        position: absolute;
+        bottom: 0;
+        left: 75%;
+        width: 50%;
+    }
+
+    .inputs p {
+        font-weight: bold;
+        color: #5c98ff;
+    }
+
+    .input {
+        background-color: #efefefbf;
+        padding: 10px 20px;
+        border-radius: 10px;
+    }
+
+    input {
+        width: 100%;
+        border: 1px solid #5b5b5b;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        font-size: 25px;
+        color: #5b5b5b;
+        background: transparent;
+        margin-bottom: 10px;
+    }
+
+    input:focus {
+        outline: none;
+    }
+
+    #btn {
+        background-color: #5c98ff;
+        color: white;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 50px;
+        padding-right: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        transition: all ease 0.5s;
+    }
+
+    #btn-reg {
+        background-color: #ffffff;
+        color: #004bcd;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 50px;
+        padding-right: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        transition: all ease 0.5s;
+    }
+
+    #btn-reg {
+        transform: translateX(10px);
+    }
+
+    #btn2 {
+        background-color: white;
+        color: white;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 50px;
+        padding-right: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        transition: all ease 0.5s;
+    }
+
+    #paragraph {
+        font-family: "Anta", sans-serif;
+    }
+
+    #btn:hover {
+        transform: translateX(10px);
+    }
+
+    #acc-p {
+        text-align: start;
+        font-size: 1.2rem;
+    }
+</style>
+
+<body>
+
+    <div class="login_page">
+        <div class="login_about">
+            <img id="login_img" src="static/image_1.png" alt="">
+            <div class="login-txt">
+                <h1>HotinGo</h1>
+                <br>
+                <p id="paragraph">
+                    A hotel management system (HMS) is a software platform designed to streamline the operations and
+                    management tasks within a hotel or hospitality establishment. It provides a centralized solution for
+                    handling various aspects of hotel operations, including reservations, guest check-ins and
+                    check-outs, room assignments, billing and invoicing, housekeeping, inventory management, reporting,
+                    and more.
+                </p>
+                <br><br>
+                <b>
+                    <p id="acc-p">Don't Have Any Account..</p>
+                </b>
+                <br>
+                <a href="/register">
+                    <button id="btn-reg" type="submit">Register
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </a>
+            </div>
+        </div>
+
+        <div class="form">
+            <form action="/login-person" method="post">
+                <h1>Enter Your Login Details</h1>
+                <br><br>
+                <div class="inputs">
+                    <div class="input">
+                        <p>E-mail</p>
+                        <input type="email" name="email">
+                    </div>
+                    <br>
+                    <div class="input">
+                        <p>Password</p>
+                        <input type="password" name="password">
+                    </div>
+                </div>
+                <br><br><br>
+                <div class="reg-btn">
+                    <button id="btn" type="submit">Login
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="" async defer></script>
+</body>
+
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html xmlns="http://www.w3.org/1999/html">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>HotinGO</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="static/icon.png">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="main">
+        <nav>
+            <div class="side-navigation">
+                <div class="title">
+                    <a href="/profile">
+                        <h1>HotinGO.</h1>
+                    </a>
+
+                </div>
+
+                <div class="nav-links">
+                    <div class="link">
+                        <a href="/profile">
+                            <i class="ri-profile-line"></i>
+                            <p>Profile</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/home">
+                            <i class="ri-home-5-line"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/add-rooms" id="active">
+                            <i class="ri-hotel-bed-line"></i>
+                            <p>Rooms</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/reservation">
+                            <i class="ri-database-line"></i>
+                            <p>Reservations</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/feedback">
+                            <i class="ri-user-6-line"></i>
+                            <p>Feedback</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/about">
+                            <i class="ri-information-line"></i>
+                            <p>About</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/gallery">
+                            <i class="ri-gallery-line"></i>
+                            <p>Gallery</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="link">
+                    <a href="/">
+                        <i class="ri-logout-box-line"></i>
+                        <p>Logout.</p>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content-section">
+            <div class="heading">
+                <div class="h">
+                    <h1>Rooms</h1>
+                </div>
+                <div class="p">
+                    <p>Administrator</p>
+                </div>
+            </div>
+            <br>
+
+            <hr class="hr">
+            <div class="Update-reservation">
+                <h1 style="margin-right: 25rem;">Add Rooms</h1>
+            </div>
+            <div class="card-body">
+                <br><br>
+                <form action="/add-rooms" method="POST" id="form">
+                    <div class="reservations-section">
+                        <div class="inner-reserv">
+                            <div class="reservation">
+                                <h2>Room No.</h2>
+                                <input type="number" name="room_number" placeholder="Enter here..">
+                            </div>
+                            <div class="reservation">
+                                <h2>Room Type</h2>
+                                <select class="form-control" id="room_type" name="room_type">
+                                    <option value="deluxe">Deluxe</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="premium">Premium</option>
+                                </select>
+                            </div>
+                            <div class="reservation">
+                                <h2>Floor</h2>
+                                <input type="number" name="floor" placeholder="Enter here..">
+                            </div>
+                            <div class="reservation">
+                                <h2>Price (₹)</h2>
+                                <input type="number" name="price" placeholder="Enter here..">
+                            </div>
+                            <button id="btn" type="submit">Submit&nbsp;&nbsp;&nbsp;<i
+                                    class="ri-arrow-right-up-line"></i></button>
+                        </div>
+                    </div>
+                </form>
+
+
+                <div class="side-reserv">
+                    <br>
+                    <br>
+                    <div id="line"></div>
+                    <h1 style="text-align: center; color: #2c79ffe4; font-size: 3rem; margin-top: -7rem;">Operations
+                    </h1>
+                    <br><br><br>
+                    <a href="/view-rooms">
+                        <div id="side-btn" class="reservation" style="margin: 0 50px;">
+                            <h2>View Rooms&nbsp;&nbsp;&nbsp;
+                                <i class="ri-arrow-right-up-line"></i>
+                            </h2>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="" async defer></script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>HotinGO</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="static/icon.png">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="main">
+        <nav>
+            <div class="side-navigation">
+                <div class="title">
+                    <a href="/profile">
+                        <h1>HotinGO.</h1>
+                    </a>
+
+                </div>
+
+                <div class="nav-links">
+                    <div class="link">
+                        <a href="/profile" >
+                            <i class="ri-profile-line"></i>
+                            <p>Profile</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/home">
+                            <i class="ri-home-5-line"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/add-rooms">
+                            <i class="ri-hotel-bed-line"></i>
+                            <p>Rooms</p>
+                        </a>
+                    </div>
+                    <div class="link" id="active">
+                        <a href="/reservation">
+                            <i class="ri-database-line"></i>
+                            <p>Reservations</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/feedback">
+                            <i class="ri-user-6-line"></i>
+                            <p>Feedback</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/about">
+                            <i class="ri-information-line"></i>
+                            <p>About</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/gallery">
+                            <i class="ri-gallery-line"></i>
+                            <p>Gallery</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="link">
+                    <a href="/">
+                        <i class="ri-logout-box-line"></i>
+                        <p>Logout.</p>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content-section">
+            <div class="heading">
+                <div class="h">
+                    <h1>Reservations</h1>
+                </div>
+                <div class="p">
+                    <p>Administrator</p>
+                </div>
+            </div>
+            <br>
+            <hr class="hr">
+            <div class="Update-reservation">
+                <h1 style="margin-right: 25rem;">Add Reservation</h1>
+            </div>
+            <br><br>
+            <form action="/add-reservation" method="POST" >
+                <div class="reservations-section">
+                    <div class="inner-reserv">
+                        <div class="reservation">
+                            <h2>Name</h2>
+                            <input type="text" placeholder="Enter here.." name="name">
+                        </div>
+                        <div class="reservation">
+                            <h2>Phone No.</h2>
+                            <input type="number" placeholder="Enter here.." name="phone_number">
+                        </div>
+                        <div class="reservation">
+                            <h2>Email</h2>
+                            <input type="email" placeholder="Enter here.." name="email">
+                        </div>
+                         <div class="reservation">
+                            <h2> Select Room</h2>
+                            <select id="select" class="form-control" name="room_number">
+                                {% for room in available_rooms %}
+                                    <option value="{{ room.room_number }}">
+                                        Room Number: {{ room.room_number }} -
+                                        Type: {{ room.room_type }} -
+                                        Price: {{ room.price }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                        </div>
+
+                        <div class="reservation">
+                            <h2>Check-in Date</h2>
+                            <input type="datetime-local" id="check_in_date" name="check_in_date"
+                                placeholder="Enter here..">
+                        </div>
+                        <div class="reservation">
+                            <h2>Check-out Date</h2>
+                            <input type="datetime-local" id="check_out_date" name="check_out_date"
+                                placeholder="Enter here..">
+                        </div>
+                        <div class="reservation">
+                            <h2>Meal Preference</h2>
+                            <select class="form-control" id="meal_preference" name="meal_preference"
+                                onchange="calculateTotalPrice()">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="reservation">
+                            <h2>Aadhar No.(As Proof)</h2>
+                            <input type="number" placeholder="Enter here.." name="aadhar_card">
+                        </div>
+                        <div class="reservation">
+                            <h2>Upload Aadhar Card (As Proof)</h2>
+                            <input type="file" name="aadhar_proof" accept="image/*">
+                        </div>
+                        <button id="btn" type="submit">Reserve&nbsp;&nbsp;&nbsp;<i
+                                class="ri-arrow-right-up-line"></i></button>
+                    </div>
+
+                    <div class="side-reserv">
+                        <div id="line"></div>
+                        <h1 style="text-align: center; color: #2c79ffe4; font-size: 3rem; margin-top: -7rem;">Operations
+                        </h1>
+                        <br><br><br>
+                        <a href="/view-reservations">
+                            <div id="side-btn" class="reservation" style="margin: 0 50px;">
+                                <h2>View Reservations&nbsp;&nbsp;&nbsp;
+                                    <i class="ri-arrow-right-up-line"></i>
+                                </h2>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+</body>
+
+</html>

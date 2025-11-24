@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>HotinGO</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="main">
+        <nav>
+            <div class="side-navigation">
+                <div class="title">
+                    <a href="/profile">
+                        <h1>HotinGO.</h1>
+                    </a>
+
+                </div>
+
+                <div class="nav-links">
+                    <div class="link">
+                        <a href="/profile">
+                            <i class="ri-profile-line"></i>
+                            <p>Profile</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/home">
+                            <i class="ri-home-5-line"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/add-rooms">
+                            <i class="ri-hotel-bed-line"></i>
+                            <p>Rooms</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/reservation">
+                            <i class="ri-database-line"></i>
+                            <p>Reservations</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/feedback">
+                            <i class="ri-user-6-line"></i>
+                            <p>Feedback</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="/about">
+                            <i class="ri-information-line"></i>
+                            <p>About</p>
+                        </a>
+                    </div>
+                    <div class="link">
+                        <a href="gallery" id="active">
+                            <i class="ri-gallery-line"></i>
+                            <p>Gallery</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="link">
+                    <a href="/">
+                        <i class="ri-logout-box-line"></i>
+                        <p>Logout.</p>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="content-section">
+            <div class="heading">
+                <div class="h">
+                    <h1>Gallery</h1>
+                </div>
+                <div class="p">
+                    <p>Administrator</p>
+                </div>
+            </div>
+            <br>
+            <hr class="hr">
+            <div class="dash-heading">
+                <h1 id="heading-h">Rooms</h1>
+            </div>
+            <br><br>
+            <div class="rooms-content">
+                <div class="dash-heading">
+                    <div class="dash-kuch">
+                        <img src="static/premum.jpg" alt="">
+                        <h1 id="dash-heading">Premium
+                            <hr id="dash">
+                        </h1>
+                        <p>
+A premium room typically includes two beds, <br> upscale amenities, stylish decor, a spacious <br> layout,and enhanced services for a luxurious <br> stay.</p>
+                        <br>
+                        <p><b>Features :</b> SPA, Gym, Free food, WiFi <br> connectivity 24X7</p>
+                    </div>
+                </div>
+                <div class="dash-heading">
+                    <div class="dash-kuch">
+                        <img src="static/normal.jpg" alt="">
+                        <h1 id="dash-heading">Normal
+                            <hr id="dash">
+                        </h1>
+                        <p>A standard room typically includes a <br> comfortable basic furnishings, an suite <br> bathroom, and standard amenities<br> such as a television and coffee maker.</p>
+                        <br>
+                        <p><b>Features :</b>Free food, WiFi connectivity  24X7</p>
+                    </div>
+                </div>
+                <div class="dash-heading">
+                    <div class="dash-kuch">
+                        <img src="static/Executive-dulx.jpg" alt="">
+                        <h1 id="dash-heading">Dulexe
+                            <hr id="dash">
+                        </h1>
+                        <p>A deluxe room boasts premium amenities <br> and modern comforts for a luxurious stay, <br> enhanced in-room facilities for a more <br> luxurious stay.</p>
+                        <br>
+                        <p><b>Features :</b> Gym, Free food, WiFi connectivity<br>  24X7</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rooms-content">
+                <div class="dash-heading">
+                    <div class="dash-kuch">
+                        <img src="static/stndard.jpg" alt="">
+                        <h1 id="dash-heading">Normal
+                            <hr id="dash">
+                        </h1>
+                        <p>A standard room typically includes a <br> comfortable basic furnishings, an suite <br> bathroom, and standard amenities<br> such as a television and coffee maker.</p>
+                        <br>
+                        <p><b>Features :</b> Free food, WiFi connectivity <br> 24X7</p>
+                    </div>
+                </div>
+                <div class="dash-heading">
+                    <div class="dash-kuch">
+                        <img src="static/dulx=2.jpg" alt="">
+                        <h1 id="dash-heading">Dulexe
+                            <hr id="dash">
+                        </h1>
+                        <p>A deluxe room boasts premium amenities <br> and modern comforts for a luxurious stay, <br> enhanced in-room facilities for a more <br> luxurious stay.</p>
+                        <br>
+                        <p><b>Features :</b> Gym, Free food, WiFi connectivity<br>  24X7</p>
+                    </div>
+                </div>
+                <div class="dash-heading">
+                    <div class="dash-kuch">
+                        <img src="static/premium-room.jpg" alt="">
+                        <h1 id="dash-heading">Premium
+                            <hr id="dash">
+                        </h1>
+                        <p>
+A premium room typically includes two beds, <br> upscale amenities, stylish decor, a spacious <br> layout,and enhanced services for a luxurious <br> stay.</p>
+                        <br>
+                        <p><b>Features :</b> SPA, Gym, Free food, WiFi <br> connectivity 24X7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="" async defer></script>
+</body>
+
+</html>
